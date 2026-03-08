@@ -1,59 +1,165 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Prueba Técnica Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Pasos para ejecutar el proyecto
 
-## About Laravel
+1. Clonar el repositorio
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+git clone <url-del-repositorio>
+cd prueba-tecnica-laravel
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+2. Instalar dependencias
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+composer install
 
-## Learning Laravel
+3. Configurar variables de entorno
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+cp .env.example .env
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+4. Generar key de la aplicación
 
-## Laravel Sponsors
+php artisan key:generate
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+5. Ejecutar migraciones
 
-### Premium Partners
+php artisan migrate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+6. (Opcional) Crear un usuario de prueba
 
-## Contributing
+php artisan tinker
+>>> DB::table('users')->insert([
+    'name' => 'Usuario Prueba',
+    'email' => 'test@test.com',
+    'password' => bcrypt('password'),
+    'created_at' => now(),
+    'updated_at' => now()
+])
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+7. Iniciar servidor
 
-## Code of Conduct
+php artisan serve
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Endpoints disponibles
 
-## Security Vulnerabilities
+## Productos
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. GET /api/products - Listar todos los productos
 
-## License
+json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "Producto de prueba",
+      "price": "99.99"
+    }
+  ]
+}
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+2. POST /api/products - Crear un nuevo producto
+
+json
+{
+  "name": "Nuevo Producto",
+  "price": 149.99
+}
+
+## Pedidos
+
+1. POST /api/orders - Crear un nuevo pedido
+
+json
+{
+  "user_id": 1,
+  "products": [
+    {
+      "product_id": 1,
+      "quantity": 3
+    }
+  ]
+}
+
+2. GET /api/orders/{id} - Obtener detalles de un pedido
+
+json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "user": {
+      "id": 1,
+      "name": "Usuario Prueba",
+      "email": "test@test.com"
+    },
+    "products": [
+      {
+        "id": 1,
+        "name": "Producto de prueba",
+        "price": "99.99",
+        "quantity": 3
+      }
+    ],
+    "total": "299.97"
+  }
+}
+
+## Vista Web
+
+1. GET / - Listado simple de productos (Blade)
+
+## Mejoras posibles
+
+Si tuviera más tiempo, implementaría:
+
+Form Request Validation: Crear clases específicas para validar los datos de entrada, separando la lógica de validación de los controladores.
+
+API Resources: Usar Laravel API Resources para tener un control más fino sobre la estructura de las respuestas JSON y facilitar su mantenimiento.
+
+Tests automatizados: Implementar pruebas unitarias y de integración con PHPUnit para garantizar que los endpoints funcionan correctamente y prevenir regresiones.
+
+Manejo de errores mejorado: Personalizar las respuestas de error y crear excepciones específicas para cada caso de negocio.
+
+Optimización de consultas: Implementar eager loading específico en lugar de cargar todas las relaciones, y considerar caché para consultas frecuentes.
+
+Documentación con Swagger/OpenAPI: Generar documentación interactiva de la API para facilitar su uso por parte de otros desarrolladores.
+
+SoftDeletes: Agregar borrado lógico a los modelos para mantener un historial y poder recuperar información eliminada.
+
+Eventos y Listeners: Disparar eventos al crear pedidos para enviar notificaciones o registrar logs sin acoplar el código.
+
+Repository Pattern: Separar la lógica de acceso a datos de los controladores para hacer el código más testeable y mantenible.
+
+Rate Limiting: Implementar límites de peticiones a la API para prevenir abusos y mejorar la seguridad.
+
+Paginación: Agregar paginación a la lista de productos para manejar grandes volúmenes de datos.
+
+Validación más robusta: Agregar reglas de validación personalizadas para casos específicos como evitar que el total supere cierto límite.
+
+## Tecnologías utilizadas
+
+1. Laravel 11
+
+2. MySQL
+
+3. Eloquent ORM
+
+4. Blade Templates
+
+## Requisitos cumplidos
+
+1. Migraciones para todas las tablas
+
+2. Modelos con relaciones Eloquent (User -> Orders, Order -> Products)
+
+3. Tabla pivote order_product con quantity
+
+4. Controladores REST
+
+5. Validaciones de datos (price > 0, quantity > 0, productos requeridos)
+
+6. Cálculo de total en backend
+
+7. Prevención de productos duplicados en el mismo pedido
+
+8. Vista Blade funcional con listado de productos
